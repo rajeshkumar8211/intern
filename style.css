@@ -3,31 +3,31 @@
     --priority-medium: rgb(0, 213, 255);
     --priority-low: rgb(238, 144, 156);
 }
-.board{
+.board {
     background-color: rgb(248, 248, 231);
     font-family: Arial;
-    margin:none;
-    padding:20px;
+    margin: 0;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
 }
-.board{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:20px;
-}
-.column{
-    background-color:rgb(178, 211, 222);
+.column {
+    background-color: rgb(178, 211, 222);
     padding: 20px;
     border-radius: 12px;
     min-height: 300px;
 }
-.task-card{
-    background: white;
-    padding:15px;
-    border-radius: 10px;
-    margin-bottom: 10px;
-    box-shadow: 0 4px 8px rgba(18, 18, 18, 0.1);;
-    line-height: 1.5;
-
+.column-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.task-count {
+    background-color: rgb(222, 216, 216);
+    padding: 4px 8px;
+    border-radius: 50%;
+    font-size: 12px;
 }
 h1 {
     text-align: center;
@@ -35,83 +35,86 @@ h1 {
     color: rgb(2, 135, 2);
     margin-bottom: 25px;
 }
-.badges{
-    display:flex;
-    margin-top:10px;
-    gap:8px;
-}
-.priority,.category{
-    padding: 5px 8px;
-    border-radius: 8px;
-}
-.high{
-    background-color:var(--priority-high);
-    color:rgb(148, 2, 2) ;
-}
-.design{
-    background-color: rgb(187, 223, 235);
-    color:rgb(1, 1, 151) ;
-}
-.medium{
-    background-color: var(--priority-medium);
-    color: rgb(176, 51, 51);
-}
-.low{
-    background-color:var(--priority-low);
-    color:rgb(2, 135, 2);
-}
-.development{
-    background-color: rgb(223, 168, 223);
-    color:rgb(128, 2, 128);
-}
-.marketing{
-    background-color: rgb(145, 212, 253);
-    color:blueviolet;
-}
-.progress{
-    background-color: rgb(224, 222, 222);
-    height:6px;
-    border-radius: 10px;
-    margin-top:10px;
-}
-.progress-fill{
-    background-color: rgb(8, 8, 255);
-    height:100%;
-    border-radius: 10px;
-}
-.column-header{
-   display: flex;
-   justify-content: space-between;
-   align-items: center;
-}
-.task-count{
- background-color:  rgb(222, 216, 216);
- padding: 4px 8px;
- border-radius: 50%;
- font-size: 12px;
-}
 .task-card {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 8px rgba(18, 18, 18, 0.1);
+    line-height: 1.5;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 .task-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 8px 15px rgba(24, 24, 24, 0.15);
 }
-.task-title{
+.task-title {
     font-size: 20px;
-    font-weight: 700px;
-    color:black;
+    font-weight: 700;
+    color: black;
     margin-bottom: 2px;
 }
-@media (max-width: 900px) {
-    .board {
-        grid-template-columns: repeat(2, 1fr);
-    }
+.task-description {
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 10px 0;
 }
-@media (max-width: 600px) {
-    .board {
-        grid-template-columns: 1fr;
-    }
+.task-date {
+    font-size: 13px;
+    margin-top: 8px;
+    color: #444;
+}
+.priority,
+.category {
+    padding: 5px 8px;
+    border-radius: 8px;
+}
+.high {
+    background-color: var(--priority-high);
+    color: rgb(148, 2, 2);
+}
+.medium {
+    background-color: var(--priority-medium);
+    color: rgb(176, 51, 51);
+}
+.low {
+    background-color: var(--priority-low);
+    color: rgb(2, 135, 2);
+}
+.html {
+    background-color: rgb(223, 168, 223);
+    color: rgb(128, 2, 128);
+}
+.css {
+    background-color: rgb(145, 212, 253);
+    color: blueviolet;
+}
+.javascript {
+    background-color: rgb(255, 235, 170);
+    color: darkorange;
+}
+.task-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+.move-left,
+.move-right {
+    background-color: rgb(187, 223, 235);
+    color: rgb(1, 1, 151);
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.delete-task {
+    background-color: rgb(238, 144, 156);
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
 }
 .task-form {
     display: flex;
@@ -133,21 +136,24 @@ h1 {
     cursor: pointer;
     border: none;
 }
-.progress-10 {
-    width: 10%;
+.progress {
+    background-color: rgb(224, 222, 222);
+    height: 6px;
+    border-radius: 10px;
+    margin-top: 10px;
 }
-.progress-20 {
-    width: 20%;
+.progress-fill {
+    background-color: rgb(8, 8, 255);
+    height: 100%;
+    border-radius: 10px;
 }
-.progress-35 {
-    width: 35%;
+@media (max-width: 900px) {
+    .board {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
-.progress-50 {
-    width: 50%;
-}
-.progress-70 {
-    width: 70%;
-}
-.progress-100 {
-    width: 100%;
+@media (max-width: 600px) {
+    .board {
+        grid-template-columns: 1fr;
+    }
 }

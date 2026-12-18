@@ -8,110 +8,46 @@
          <h1>Modern Kanban Board</h1>
         </header>
 
-        <div class="task-form">
-         <input type="text" placeholder="Enter task title">
-
-         <select>
-         <option>Low Priority</option>
-         <option>Medium Priority</option>
-         <option>High Priority</option>
-         </select>
-         <button>Add Task</button>
-        </div>
+        <form class="task-form" id="taskForm">
+            <input type="text"  id="taskTitle" placeholder="Enter task title">
+            <textarea id="taskDescription" placeholder="Enter task description"></textarea>
+            <select id="taskCategory">
+                <option>HTML</option>
+                <option>CSS</option>
+                <option>JavaScript</option>
+            </select>
+            <input type="date" id="taskDueDate">
+            <select id="taskPriority">
+                <option>Low Priority</option>
+                <option>Medium Priority</option>
+                <option>High Priority</option>
+            </select>
+            <button id="addTaskBtn">Add Task</button>
+        </form>
 
         <main class="board">
-            <section class="column">
+            <section class="column" data-status="todo">
                 <div class="column-header">
                  <h2>To Do</h2>
-                 <span class="task-count">3</span>
+                 <span class="task-count">0</span>
                 </div>
-                <div class="task-card">
-                  <h3 class="task-title">Create Navbar</h3>
-                  <p>Build a responsive navbar with logo and links.</p>
-                  <p class="due-date">Due: Dec 10, 2026</p>
-                  <div class="badges">
-                   <span class="priority high">High Priority</span>
-                   <span class="category design">HTML</span>
-                  </div>
-                  <div class="progress">
-                    <div class="progress-fill progress-10"></div>
-                  </div>
-                </div>
-                <div class="task-card">
-                  <h3 class="task-title">Add CSS Animation</h3>
-                  <p>Add smooth hover effects to buttons.</p>
-                  <p class="due-date">Due: Dec 21, 2026</p>
-                  <div class="badges">
-                   <span class="priority medium">Medium Priority</span>
-                   <span class="category development">CSS</span>
-                  </div>
-                  <div class="progress">
-                    <div class="progress-fill progress-50"></div>
-                  </div>
-                </div>
-                <div class="task-card">
-                  <h3 class="task-title">Build a To-Do App UI</h3>
-                  <p>Design a simple task manager UI.</p>
-                  <p class="due-date">Due: Jan 11, 2027</p>
-                  <div class="badges">
-                   <span class="priority low">Low Priority</span>
-                   <span class="category marketing">JavaScript</span>
-                  </div>
-                  <div class="progress">
-                    <div class="progress-fill progress-20"></div>
-                  </div>
-                </div>
+                <div class="task-list"></div>
               </section>
-            <section class="column">
+            <section class="column" data-status="doing">
                 <div class="column-header">
                   <h2>In Progress</h2>
-                  <span class="task-count">2</span>
+                  <span class="task-count">0</span>
                 </div>
-
-                <div class="task-card">
-                  <h3 class="task-title">Implement Dark Mode</h3>
-                  <p>Add dark/light mode toggle using JavaScript.</p>
-                  <p class="due-date">Due: Nov 29, 2026</p>
-                  <div class="badges">
-                   <span class="priority high">High Priority</span>
-                   <span class="category development">JavaScript</span>
-                  </div>
-                  <div class="progress">
-                    <div class="progress-fill progress-35"></div>
-                  </div>
-                </div>
-                <div class="task-card">
-                  <h3 class="task-title">Make the Website Responsive</h3>
-                  <p>Ensure the layout works on mobile devices.</p>
-                  <p class="due-date">Due: Dec 07, 2026</p>
-                  <div class="badges">
-                   <span class="priority medium">Medium Priority</span>
-                   <span class="category development">CSS</span>
-                  </div>
-                  <div class="progress">
-                    <div class="progress-fill progress-70"></div>
-                  </div>
-                </div>
+                <div class="task-list"></div>
             </section>
-            <section class="column">
+            <section class="column" data-status="done">
                 <div class="column-header">
                   <h2>Done</h2>
-                  <span class="task-count">1</span>
+                  <span class="task-count">0</span>
                 </div>
-
-                <div class="task-card">
-                 <h3 class="task-title">Style the Website</h3>
-                 <p>Apply modern styles using CSS.</p>
-                 <p class="due-date">Due: Dec 11, 2026</p>
-                 <div class="badges">
-                   <span class="priority low">Low Priority</span>
-                   <span class="category development">CSS</span>
-                 </div>
-                 <div class="progress">
-                    <div class="progress-fill progress-100"></div>
-                 </div>
-                </div>
+                <div class="task-list"></div>
             </section>
       </main>  
     </body>
+    <script src="script.js"></script>
 </html>
