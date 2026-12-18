@@ -136,17 +136,6 @@ h1 {
     cursor: pointer;
     border: none;
 }
-.progress {
-    background-color: rgb(224, 222, 222);
-    height: 6px;
-    border-radius: 10px;
-    margin-top: 10px;
-}
-.progress-fill {
-    background-color: rgb(8, 8, 255);
-    height: 100%;
-    border-radius: 10px;
-}
 @media (max-width: 900px) {
     .board {
         grid-template-columns: repeat(2, 1fr);
