@@ -1,4 +1,4 @@
-let tasks=[
+let defaultTasks=[
     {
         id:1,
         title:"Create Navbar",
@@ -27,6 +27,8 @@ let tasks=[
         status:"done"
     }
 ];
+let savedTasks = localStorage.getItem("tasks");
+let tasks = savedTasks ? JSON.parse(savedTasks) : defaultTasks;
 let columns = document.querySelectorAll(".column");
 let board = document.querySelector(".board");
 let taskForm = document.getElementById("taskForm");
@@ -35,10 +37,13 @@ let descriptionInput = document.getElementById("taskDescription");
 let dateInput = document.getElementById("taskDueDate");
 let priorityInput = document.getElementById("taskPriority");
 let categoryInput = document.getElementById("taskCategory");
+let importTasksBtn = document.getElementById("importtaskbtn");
+let searchInput = document.getElementById("searchInput");
 function render(){
     columns.forEach(column => {
         let filteredTasks = tasks.filter(task => {
-            return task.status === column.dataset.status;
+            return task.status === column.dataset.status &&
+            task.title.toLowerCase().includes(searchInput.value.toLowerCase());
         });
         let taskList = column.querySelector(".task-list");
         taskList.innerHTML="";
@@ -80,6 +85,7 @@ taskForm.addEventListener("submit", function(event) {
     status: "todo"
     };
     tasks.push(newTask);
+    saveTasks();
     render();
     taskForm.reset();
 });
@@ -90,6 +96,7 @@ board.addEventListener("click", function(event) {
         let id = Number(card.dataset.id);
         if (confirm("Are you sure you want to delete this task?")) {
             tasks = tasks.filter(task => task.id !== id);
+            saveTasks();
             render();
         }
     }
@@ -101,6 +108,7 @@ board.addEventListener("click", function(event) {
         let currentIndex = statuses.indexOf(task.status);
         if (currentIndex < statuses.length - 1) {
             task.status = statuses[currentIndex + 1];
+            saveTasks();
             render();
         }
     }
@@ -112,8 +120,48 @@ board.addEventListener("click", function(event) {
         let currentIndex = statuses.indexOf(task.status);
         if (currentIndex > 0) {
             task.status = statuses[currentIndex - 1];
+            saveTasks();
             render();
         }
     }
 });
 render();
+function saveTasks(){
+    localStorage.setItem("tasks",JSON.stringify(tasks))
+}
+async function importTasks() {
+    importTasksBtn.textContent = "Importing...";
+    importTasksBtn.disabled = true;
+    try {
+        let response = await fetch("https://jsonplaceholder.typicode.com/todos?_limit=5");
+        if (!response.ok) {
+            throw new Error("Failed to fetch tasks");
+        }
+        let apiTasks = await response.json();
+        let newTasks = apiTasks.map(item => {
+            return {
+                id: Date.now() + item.id,
+                title: item.title,
+                description: "Imported sample task",
+                date: "2027-01-11",
+                priority: "Medium Priority",
+                category: "JavaScript",
+                status: item.completed ? "done" : "todo"
+            };
+        });
+        tasks.push(...newTasks);
+        saveTasks();
+        render();
+
+    } catch (error) {
+        alert("Unable to import tasks. Please try again.");
+    }
+    finally {
+        importTasksBtn.textContent = "Import Sample Tasks";
+        importTasksBtn.disabled = false;
+    }
+}
+importTasksBtn.addEventListener("click", importTasks);
+searchInput.addEventListener("input", function() {
+    render();
+});

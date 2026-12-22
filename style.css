@@ -146,4 +146,30 @@ h1 {
         grid-template-columns: 1fr;
     }
 }
-
+#importtaskbtn {
+    background-color: rgb(2, 135, 2);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+#importtaskbtn:hover {
+    background-color: rgb(0, 105, 0);
+}
+#searchInput {
+    width: 250px;
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+#searchInput:focus {
+    border-color: rgb(2, 135, 2);
+    box-shadow: 0 0 5px rgba(2, 135, 2, 0.2);
+}
