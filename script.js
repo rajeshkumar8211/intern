@@ -30,6 +30,26 @@ let defaultTasks=[
 let savedTasks = localStorage.getItem("tasks");
 let tasks = savedTasks ? JSON.parse(savedTasks) : defaultTasks;
 let columns = document.querySelectorAll(".column");
+columns.forEach(column => {
+    column.addEventListener("dragover", function(event) {
+        event.preventDefault();
+        column.classList.add("drag-over");
+    });
+    column.addEventListener("dragleave", function() {
+        column.classList.remove("drag-over");
+    });
+    column.addEventListener("drop", function(event) {
+    event.preventDefault();
+    let taskId = Number(event.dataTransfer.getData("text/plain"));
+    let task = tasks.find(task => task.id === taskId);
+    if (task) {
+        task.status = column.dataset.status;
+        saveTasks();
+        render();
+    }
+        column.classList.remove("drag-over");
+    });
+});
 let board = document.querySelector(".board");
 let taskForm = document.getElementById("taskForm");
 let titleInput = document.getElementById("taskTitle");
@@ -49,6 +69,10 @@ function render(){
         taskList.innerHTML="";
         filteredTasks.forEach(task => {
             let card = document.createElement("div");
+            card.setAttribute("draggable","true");
+            card.addEventListener("dragstart", function(event) {
+                event.dataTransfer.setData("text/plain", task.id);
+            });
             card.className = "task-card";
             card.dataset.id = task.id; 
             let priorityClass = task.priority.split(" ")[0].toLowerCase();
